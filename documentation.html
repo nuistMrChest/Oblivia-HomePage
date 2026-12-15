@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Oblivia Official Website</title>
@@ -9,7 +9,7 @@
 </head>
 <body>
     <nav>
-        <img src="LOGO/LOGO3.png" id="logo">
+        <img src="LOGO/LOGO3.png" id="logo" alt="">
         <div id="title">Oblivia Programming Language</div>
         <ul id="nav">
             <li class="nav_li"><a href="index.html">Home</a></li>
@@ -22,293 +22,491 @@
     <div id="navbk"></div>
     <div id="cont">
         <div id="maintitle">Documentation</div>
-        <div class="ct">
-            <div class="line"></div>
-            <div class="subtitle">Type System</div>
-            <div class="main">
-                Currently, there are five built-in Rvalues: number,string,array,object and reference.
-            </div>
-            <div class="main">
-                <h2>Number</h2>
-                In this version, number is basically float in C, which means in calculation, it may perform weirdly, we will fix this in future versions. Additionally, we used fmod to make it support modulo calculation.
-            </div>
-            <div class="main">
-                <h2>String</h2>
-                We don't have char here, but we have string. In this language, once created, you cannot modify the char inside the string. But you can still visit single char, which is actually one character string, and you can apply strings to the end of a string to create sub strings. <br>
-                There are supported escapes, which are:
-                <pre class="code"><code>\n \" \a \b \f \r \t \v \\
-                </code></pre>
-                Remember, \' is illegal, because ' can already exist in string legally.
-            </div>
-            <div class="main">
-                <h2>Array</h2>
-                We also support array. An array is, of course, a contiguous block of memory. You can contain different types of data in a single array, we will talk about what's going on later. Unlike other script language, you cannot change the length of the array once created. Visiting the array element is just like other languages, using [ ], but we have an operator to do that as well.
-            </div>
-            <div class="main">
-                <h2>Object</h2>
-                Objects are important to describe complicated data structure. <br>
-                Since this is a dynamic language, class or struct is not needed. For now, you can initialize an empty object and add attribute later.
-            </div>
-            <div class="main">
-                <h2>Reference</h2>
-                Reference here is actually kinda like pointers, but easier to use, and safer. <br>
-                It must be initialized with a Rvalue pointed. If the Rvalue dies, the reference will be set at a "nullptr" status.
-            </div>
-            <div class="main">
-                Then, there are three Lvalues: variable,array element, object attribute. To store a value, you have to combine it with a Lvalue, or it will just be a literal, just like other languages.
-            </div>
-            <div class="main">
-                <h2>Variable</h2>
-                The variables in this language is dynamic, which means is can be given different types of value in a same scope. A variable must have a name and a value. If not assigned when initialized, it will be a number 0 by default. Up until this document is written, you can use key words as variable name, but it is not recommended, we will remove this feature later. A legal identifier only contains'a'-'z' , 'A'-'Z' and '_'. Number is not allowed in identifier.
-            </div>
-            <div class="main">
-                <h2>ArrayElement</h2>
-                Previously, we've talked about array, which is a contiguous block of memory. But to be more precise, it does not contain data directly. It only contains array element, which is why it can store different types. The operator used to visit element of array is actually giving you the array element. Just like variable, it is number 0 by default.
-            </div>
-            <div class="main">
-                <h2>Object Attribute</h2>
-                Just like array, an object is a contiguous block of memory, containing attributes and indexed by identifier.
-            </div>
-            <div class="line"></div>
-            <div class="subtitle">Expression</div>
-            <div class="main">
-                To introduce expression, we have to introduce operators. <br>
-                Supported operator: + - * / % = == != > < >= <= && || ! # -> += -= *= /= %= <br>
-                Note: # is the operator to visit array element, which we've mentioned previously. When you write a[0], the tokenizer actually turns it into a#(0), then the expression calculation system gives you the first array element contained in the array combined with a. -> is the operator to visit object attribute, just like # .More detailed information will be given when object is fully implemented. / is division of float. Because number is float in c, 3/2 actually gives you 1.5 instead of 1. % is fmod in math.h in libc, so 3%2 is still 1. <br>
-                Number can be used as bool, 0 is false, any number that is not 0 is true. The trues given by bool operators (&& ! || == != > < >= <=) are number 1. And still, since number is float, sometimes bool calculation may not function properly. <br>
-                Of course, these operators have priorities.
-                <pre class="code"><code>
-8: # ->
-7: !
-6: * / %
-5: + -
-4: > < >= <=
-3: == !=
-2: &&
-1: ||
-0: = += -= *= /= %=
-                </code></pre>
-                You can also use parens inside an expression. <br>
-                The operators have got associativity. <br>
-                The associativity of ! = += -= *= /= %= is right, and everyone else's is left.	<br>
-                A thing to remember is that all the assignment here are deep copy, all the compare here are deep compare, so you don't have to guess like what we used to do in python or java.
-            </div>
-            <div class="main">
-                What makes an expression legal? When the checker gets an expression tokens, it generates a same tokens you gave it, and it removes all the unary operators, which is actually just ! . Then, for the checker, there are only two types of token: value and operator. identifier , number and string literal is seen as value, while operators are just operator. Now, a illegal expression must follow two rules: value and operator appears alternately, and it must start and end with value, which means it must look like:
-                <pre class="code"><code>
- value operator value operator ...... operator value
-                </code></pre>
-                When encontered paren, the things inside the paren will be checked following the two rules above, then the paren, as well as every thing inside, will be removed and replaced with a value:
-                <pre class="code"><code>
-value operator(value operator value)operator value
-=> value operator value operator value
-                </code></pre>
-                Then, when all the binary operators are checked, the checker goes back to the original tokens and check the unary operators. Here, the operator ! must be followed with a value, paren ( or another !. <br>
-                So as you can see, a illegal expression is not necessarily calculatable. For instance, 1=1 is a legal expression, but crashes when calculated.
-            </div>
-            <div class="main">
-                Aside from normal numeric and boolean calculation, there are some special usage of the operators.
-                <h2>String</h2>
-                you can use + to build a larger string, or use += to append strings, like:
-                <pre class="code"><code>
-"a"+"b";
-let a="hello ";
-a+="world";
-                </code></pre>
-                <br>
-                <h2>Object</h2>
-                For now, there is no object literals, so all the object are empty when initialized. So, we will use + or += to add attributes.
-                <pre class="code"><code>
-let a@;
-let b=a+c;
-                </code></pre>
-                Now a is sitll an empty object, but b is an object with an attribute called c. <br>
-                Like variables, attributes are assigned with number 0 by default. <br>
-                If you really want to add attribute for a, try this:
-                <pre class="code"><code>
-let a@;
-a+=c;
-                </code></pre>
-                Now a is an object with an attribute called c.
-            </div>
-            <div class="line"></div>
-            <div class="subtitle">Statement</div>
-            <div class="main">
-                Now we've entered the core feature of the grammar. <br>
-                There are three types of statements:normal statement,expression statement,statement block. <br>
-                A statement must end with ; or wrapped with {}. {} means it is a block. For those who ends with ; , if it starts with a key word, it's a normal statement, otherwise it's an expression statement.
-            </div>
-            <div class="main">
-                <h2>Block</h2>
-                A block must contain more than one statement, which means {} is not a legal statement. When executed, all the statements contained will execute in order. The block also has an important duty: defining scope. Blocks control the life span of variables, and variables control the life span of all the data stored. It is one of the few ways to manage your ram in this language. <br>
-                Let's talk more about the scope. It works just like every other language:
-                <pre class="code"><code>
-{
-    let a=9;
+        <div class="ct guide">
+<div class="line"></div>
+<section class="main">
+<h2>Oblivia v0.6.0</h2>
+<p>Oblivia executes statements. Start with <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/README.md">the runnable examples</a> for a tour, or jump to <a href="#operators">operators</a>, <a href="#references-and-move">references</a>, <a href="#internal-functions">functions</a>, or <a href="#external-functions">external programs</a>.</p>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="running-a-program">Running a program</h2>
+<section class="main">
+<p>Run <code>oblivia file.obl</code> to execute a file. A main file contains <strong>one statement</strong>. That statement can be a single <code>print</code>, as in <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/01_hello.obl">01</a>, or a block containing a sequence of statements.</p>
+<pre class="code"><code>{
+    let name = &quot;Ada&quot;;
+    print &quot;Hello, &quot; + name + &quot;!\n&quot;;
+}</code></pre>
+<p>End simple statements with <code>;</code>. A block uses <code>{ ... }</code> with no trailing semicolon. An empty block <code>{}</code> is valid. An expression followed by <code>;</code> runs for its side effects and discards its result. Use <code>print</code> to see the value.</p>
+</section>
+<section class="main">
+<h3 id="repl">REPL</h3>
+<p>Run <code>oblivia</code> without arguments. Enter one complete statement per line, including an entire function or block on one line. Bindings persist across lines. The REPL prints the execution status after each statement.</p>
+<pre class="code"><code>let base = 10;
+ifn add(x) { return base + x; }
+print add(5);</code></pre>
+<p>The last line prints <code>15</code> immediately followed by <code>Success</code>. Commands take a line of their own without a semicolon.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>Show commands</td>
+</tr>
+<tr>
+<td><code>/list_variables</code></td>
+<td>List names, scope levels and stored types</td>
+</tr>
+<tr>
+<td><code>/scope</code></td>
+<td>Show the current scope level</td>
+</tr>
+<tr>
+<td><code>/scope_up</code></td>
+<td>Enter an inner scope</td>
+</tr>
+<tr>
+<td><code>/scope_down</code></td>
+<td>Destroy bindings at the current level and return to the parent</td>
+</tr>
+<tr>
+<td><code>/exit</code></td>
+<td>End the session</td>
+</tr>
+</tbody>
+</table>
+<p>Try <code>/scope_up</code>, <code>let base = 20;</code>, <code>print add(5);</code>, <code>/scope_down</code> and <code>print add(5);</code> on separate lines. The two calls print <code>25</code> and <code>15</code>.</p>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="names-comments-and-values">Names, comments and values</h2>
+<section class="main">
+<p>Identifiers are case-sensitive and consist of ASCII letters and underscores. Digits are invalid even after the first letter. Use <code>unit_price</code> instead of <code>price2</code>. Avoid using language keywords as names.</p>
+<pre class="code"><code>let print scan if else while break continue
+borrow move include execute ifn ofn return null</code></pre>
+<p>Use <code>//</code> for a line comment and <code>/* ... */</code> for a block comment. A <code>#</code> at the beginning of a line also starts a comment. Inside an expression <code>#</code> selects an element. See <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/02_values.obl">02</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number</td>
+<td><code>let n = 2.5;</code></td>
+<td>Single-precision floating point</td>
+</tr>
+<tr>
+<td>String</td>
+<td><code>let word = "tea";</code></td>
+<td>A sequence of bytes in double quotes</td>
+</tr>
+<tr>
+<td>Array</td>
+<td><code>let row[3];</code></td>
+<td>Fixed length, zero-based indices</td>
+</tr>
+<tr>
+<td>Object</td>
+<td><code>let order@;</code></td>
+<td>Named attributes added at runtime</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td><code>borrow n, alias;</code></td>
+<td>Refers to a storage location</td>
+</tr>
+<tr>
+<td>Function</td>
+<td><code>ifn square(x) { return x * x; }</code></td>
+<td>Internal or external callable value</td>
+</tr>
+<tr>
+<td>Null</td>
+<td><code>let missing = null;</code></td>
+<td>A single value for absence</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="main">
+<h3 id="variables-and-scope">Variables and scope</h3>
+<p><code>let name;</code> initializes a variable to the number <code>0</code>. Use <code>let name = expression;</code> to provide an initial value. Variables can change type. A variable, a stored array element or an object attribute can appear on the left of <code>=</code>.</p>
+<pre class="code"><code>{
+    let value;
+    value = &quot;outer&quot;;
     {
-        let a=8;
-        print a;
+        let value = 42;
+        print value;
+        print &quot;\n&quot;;
     }
-    print a;
-}
-                </code></pre>
-                prints:
-                <pre class="code"><code>
-89
-                </code></pre>
-            </div>
-            <div class="main">
-                <h2>Expression</h2>
-                An expression statement is legal only when it contains a legal expression and a ; . When executed, it simply calculate the expression, even the result is stored in nowhere. Although things like 1+1; is permitted, but most time it is used to change value of reference types or call functions in the future.
-            </div>
-            <div class="main">
-                <h2>Let</h2>
-                Let statement is used to create variable. It can be used in the following ways:
-                <pre class="code"><code>
-let a;
-let b=1+9;
-let c="giao";
-let d#3;
-let e[9];
-let f@;
-                </code></pre>
-                The first exaple created a variable with nothing, which, as we mentioned before, will be given number 0. <br>
-                The second and third examples show that it can be initialized with the result of an expression.  <br>
-                The forth and fifth examples show how to initialize array. <br>
-                The last example shows how to initialize an empty object.
-            </div>
-            <div class="main">
-                <h2>Print</h2>
-                What a print statement does is calculate an expression and print the result to stdio. <br>
-                For example, the good old:
-                <pre class="code"><code>
-print "Hello World!\n";
-                </code></pre>
-            </div>
-            <div class="main">
-                <h2>Scan</h2>
-                what a scan statement does is also simple:read whatever you inputted as a string, calculate the expression and assign the string to the result. The result must be assignable, or the program will crash.
-                <pre class="code"><code>
-scan a;
-                </code></pre>
-            </div>
-            <div class="main">
-                <h2>If</h2>
-                To implement complex algorithm, we need if. The way to use if is:
-                <pre class="code"><code>
-if expr:stat
-                </code></pre>
-                expr is an expression, and stat is a statement. The result of expr must be a number, which we use as bool here, or the program crashes. If the result is not 0, stat will be executed.
-            </div>
-            <div class="main">
-                <h2>Else</h2>
-                Else statement is used to cooperate with if. If in a block, there must be an if above in the same block, or the program crashes. It will look for the closest if above and link with it. This is how we use it:
-                <pre class="code"><code>
-else stat
-                </code></pre>
-                If the expr of the linked if is 0, stat will be executed. <br>
-                In some situation else will appear not in a block, then it is legal even if there is no if above, it is legal, even though it does absolutely nothing.
-            </div>
-            <div class="main">
-                <h2>While</h2>
-                To be a fully functional programming language, we also need loop, which is implemented as while statement, used as:
-                <pre class="code"><code>
-while expr:stat
-                </code></pre>
-                expr is an expression with number result, stat is a statement. <br>
-                Like if, when executed, expr will be calculated, if true, stat will be executed, then starts the loop. Each time, expr will be calculated, if true, execute stat, and the loop goes on, if false, loop ends.
-            </div>
-            <div class="main">
-                <h2>Break</h2>
-                Break statement is used simply as:
-                <pre class="code"><code>
-break;
-                </code></pre>
-                It can appear anywhere where a statement can appear. What it does is end current block execution and send a stop message. The message passes down all the way to the first while, the the while loop ends what ever the expr is.
-            </div>
-            <div class="main">
-                <h2>Continue</h2>
-                Continue works just like break:
-                <pre class="code"><code>
-continue;
-                </code></pre>
-                It ends block execution and send continue message to the while, and while jump to the next turn of loop no matter the stat.
-            </div>
-            <div class="main">
-                <h2>Execute</h2>
-                This is a pretty interesting statement, used as:
-                <pre class="code"><code>
-execute expr;
-                </code></pre>
-                Expr is an expression. The result must be a string, and what the string contains must be a legal statement of Oblivia. meaning that:
-                <pre class="code"><code>
-execute "print\"hello\";";
-                </code></pre>
-                prints hello. <br>
-                This means that you can store code as data. What you can do is to add code while the program is running, printing the variables, which makes it easy to debug.
-            </div>
-            <div class="main">
-                <h2>Include</h2>
-                This is how we split our code into more than one source file. <br>
-                <pre class="code"><code>
-include expr;
-                </code></pre>
-                The result of expr must be a string and contains a legal path to an oblivia source file. <br>
-                If a file is included instead of run directly by interpreter, it don't have to be a single legal statement, for example:
-                <pre class="code"><code>
-let a=0;
-let b[10];
-let c@;
-                </code></pre>
-                is a legal file to be included, but cannot run by interpreter. <br>
-                The base scope level of the file starts by the scope level of the include statement. Like, if the level of the include statement is 3, than inside the example above, a, b and c are in scope level 3, and so on.
-            </div>
-            <div class="line"></div>
-            <div class="subtitle">Interpreter</div>
-            <div class="main">
-                The interpreter runs in two modes: no argument means REPL mode which enters REPL, with one argument as source code path means running a file.
-            </div>
-            <div class="main">
-                <h2>REPL</h2>
-                In the REPL, you can input REPL commands or Oblivia statement. Currently there are six commands:
-                <pre class="code"><code>
-/exit
-/help
-/list_variables
-/scope
-/scope_up
-/scope_down
-                </code></pre>
-                If you input a statement, it tokenizes, checks legality, builds statement and executes, just like every other REPL. Note: else, break and continue does absolutely nothing if inputted directly to REPL.
-            </div>
-            <div class="main">
-                <h2>Running a file</h2>
-                If you run a file, code inside the source file will be tokenized, checked, built and executed. Everything inside a file must be a legal statement as a whole, meaning that:
-                <pre class="code"><code>
-print "Hello World!\n";
-                </code></pre>
-                is a legal program, and:
-                <pre class="code"><code>
-{
-    let a=100;
-    while a>0:{
-        print a;
-        print "\n";
-        if a%2==0:{
-            print "AAAAA\n";
-        }
-        else{
-            print "BBBBB\n";
-        }
-        if a==50:{
-            break;
-        }
-        a=a-1;
+    print value;
+    print &quot;\n&quot;;
+}</code></pre>
+<p>This prints <code>42</code> and then <code>outer</code>. A name may shadow an outer binding. Declaring the same name twice in one scope is an error. Leaving a scope destroys its local bindings, including on an early return or error.</p>
+</section>
+<section class="main">
+<h3 id="numbers-and-conditions">Numbers and conditions</h3>
+<p>Use decimal numbers such as <code>0</code>, <code>12</code> and <code>3.5</code>. For negative values write <code>0 - 3</code>. Unary minus is unsupported. Division uses floating point, so <code>3 / 2</code> is <code>1.5</code>. Remainder follows <code>fmod</code>, so <code>(0 - 7) % 3</code> is <code>-1</code>.</p>
+<p>Conditions require a number, possibly through a reference. Zero is false. Every other number is true. Comparisons and logical operators produce <code>1</code> or <code>0</code>. There are no separate boolean literals.</p>
+</section>
+<section class="main">
+<h3 id="strings-and-input">Strings and input</h3>
+<p><code>+</code> concatenates two strings. <code>+=</code> appends to a string binding. <code>word[0]</code> returns a one-byte string. Indexing counts bytes, so a single index can select only part of a UTF-8 character. Individual bytes cannot be assigned through an index.</p>
+<table>
+<thead>
+<tr>
+<th>Escape</th>
+<th>Meaning</th>
+<th>Escape</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\n</code></td>
+<td>Newline</td>
+<td><code>\r</code></td>
+<td>Carriage return</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>Horizontal tab</td>
+<td><code>\v</code></td>
+<td>Vertical tab</td>
+</tr>
+<tr>
+<td><code>\"</code></td>
+<td>Double quote</td>
+<td><code>\\</code></td>
+<td>Backslash</td>
+</tr>
+<tr>
+<td><code>\a</code></td>
+<td>Alert</td>
+<td><code>\b</code></td>
+<td>Backspace</td>
+</tr>
+<tr>
+<td><code>\f</code></td>
+<td>Form feed</td>
+<td><code>'</code></td>
+<td>A literal apostrophe needs no escape</td>
+</tr>
+</tbody>
+</table>
+<p><code>\'</code> is invalid. <code>print expression;</code> writes the value without adding a newline. <code>scan destination;</code> reads a whole line into a writable location as a string, excluding the line ending. Spaces and leading zeros survive. Try <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/09_scan.obl">09</a> with the lines <code>Ada Lovelace</code> and <code>007</code>.</p>
+<pre class="code"><code>{
+    let name;
+    scan name;
+    print &quot;Hello, &quot; + name + &quot;!\n&quot;;
+}</code></pre>
+</section>
+<section class="main">
+<h3 id="null">Null</h3>
+<p><code>null</code> can be copied, assigned, printed and compared for equality. It equals only <code>null</code>. It differs from <code>0</code>, <code>""</code> and <code>"null"</code>. Printing it writes <code>null</code>. Use an explicit comparison in conditions.</p>
+<pre class="code"><code>{
+    let price = null;
+    if price == null: print &quot;unknown\n&quot;;
+    price = 0;
+    if price != null: print &quot;known\n&quot;;
+}</code></pre>
+<p>Arithmetic, ordering, logical operations, compound assignments and direct conditions such as <code>if price: ...</code> fail when <code>price</code> is null. A missing name is an error. An expired direct reference becomes null.</p>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="operators">Operators</h2>
+<section class="main">
+<p>Higher precedence binds more tightly. Parentheses group expressions. <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/03_operators.obl">03</a> exercises all arithmetic, comparison, logical and assignment operators.</p>
+<table>
+<thead>
+<tr>
+<th>Precedence</th>
+<th>Operators</th>
+<th>Meaning</th>
+<th>Associativity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td><code>[i]</code>, <code>#</code>, <code>-&gt;</code></td>
+<td>Index or select an attribute</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>!</code></td>
+<td>Logical negation</td>
+<td>Right</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>*</code>, <code>/</code>, <code>%</code></td>
+<td>Multiply, divide, remainder</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>+</code>, <code>-</code></td>
+<td>Add, concatenate, extend an object, subtract</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td>
+<td>Numeric ordering</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>==</code>, <code>!=</code></td>
+<td>Equality and inequality</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>&amp;&amp;</code></td>
+<td>Logical AND</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>||</code></td>
+<td>Logical OR</td>
+<td>Left</td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></td>
+<td>Assignment and compound assignment</td>
+<td>Right</td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>2 + 3 * 4</code> gives <code>14</code> and <code>(2 + 3) * 4</code> gives <code>20</code>. <code>a = b = 10;</code> assigns to <code>b</code> first. <code>1 = 1;</code> fails because a literal has no writable location. Calls have a separate <a href="#call-order">evaluation rule</a>.</p>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="arrays-and-objects">Arrays and objects</h2>
+<section class="main">
+<p>See <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/05_containers.obl">05</a> for a complete order and receipt.</p>
+<pre class="code"><code>{
+    let row[3];
+    row[0] = &quot;tea&quot;;
+    row[1] = 2;
+    row[2] = null;
+    let order@;
+    order += line;
+    order-&gt;line = row;
+    let receipt = order + paid;
+    receipt-&gt;paid = 1;
+    print receipt-&gt;line[0];
+    print &quot;\n&quot;;
+}</code></pre>
+<ul>
+<li><code>let row[3];</code> and <code>let row # 3;</code> allocate three slots initialized to <code>0</code>. <code>row[1]</code> and <code>row#(1)</code> select the second slot. Use nonnegative integer indices smaller than the length. Nested indexing such as <code>table[0][1]</code> works.</li>
+<li><code>let order@;</code> creates an empty object. <code>order += line;</code> adds a field initialized to <code>0</code>. The field name is an identifier. <code>order + paid</code> creates an extended copy. Use <code>-&gt;</code> to read or write a field that already exists.</li>
+<li>Ordinary copies of arrays and objects have independent storage. Elements and attributes may hold different types. Copying a reference preserves its target. Directly assigning a function into a container is disallowed.</li>
+<li>Array equality checks length and elements in order. The current object comparison checks attribute values in insertion order and ignores field names. References inside containers compare by target identity.</li>
+</ul>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="references-and-move">References and move</h2>
+<section class="main">
+<p><a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/06_references.obl">06</a> follows a reference through a move, rebinding and scope exit.</p>
+<pre class="code"><code>{
+    let stock = 8;
+    borrow stock, count;
+    borrow count, view;
+    count -= 2;
+    print stock;
+    print &quot;\n&quot;;
+    let saved;
+    move count, saved;
+    print view;
+    print &quot;\n&quot;;
+    print saved;
+    print &quot;\n&quot;;
+}</code></pre>
+<p>The output is <code>6</code>, <code>0</code> and <code>6</code> on separate lines.</p>
+<ul>
+<li><code>borrow source, name;</code> creates a new binding to an existing variable, array element or object attribute. The source must have a stable location. <code>let another = count;</code> copies the reference.</li>
+<li>Reading a reference follows its chain. Numeric compound assignment such as <code>count -= 2;</code> updates the target. Plain <code>count = 5;</code> replaces the reference itself. <code>view</code> still refers to <code>count</code>.</li>
+<li><code>move source, destination;</code> follows references on both sides, transfers a number, string, array or object and resets the source to numeric <code>0</code>. Both locations must already exist. Moving a container into one of its own elements or vice versa is invalid.</li>
+<li>When the target dies, each direct holder becomes <code>null</code>. In the chain <code>view → count → stock</code>, destroying <code>stock</code> leaves <code>view</code> pointing at <code>count</code>. Assigning a fresh value to <code>count</code> makes it visible through <code>view</code>.</li>
+</ul>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="control-flow">Control flow</h2>
+<section class="main">
+<p><a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/04_control_flow.obl">04</a> sums the odd numbers from 1 through 6.</p>
+<pre class="code"><code>{
+    let n = 0;
+    while n &lt; 10: {
+        n += 1;
+        if n == 2: continue;
+        if n &gt; 3: break;
+        if n == 1: print &quot;one\n&quot;;
+        else print &quot;three\n&quot;;
     }
-}
-                </code></pre>
-                is also a legal program.
-            </div>
+}</code></pre>
+<p><code>if condition: statement</code> and <code>while condition: statement</code> each take one statement, which may be a block. <code>else statement</code> has no colon. It pairs with the nearest unmatched preceding <code>if</code> in the same block. <code>continue;</code> rechecks the nearest loop condition. <code>break;</code> exits that loop. Neither can jump across a function call.</p>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="internal-functions">Internal functions</h2>
+<section class="main">
+<p><code>ifn name(parameters) statement</code> declares a function. Use parentheses even for zero parameters. Parameter names must be distinct. A function declaration binds a value without running its body.</p>
+<pre class="code"><code>{
+    ifn factorial(n) {
+        if n &lt;= 1: return 1;
+        return n * factorial(n - 1);
+    }
+    ifn apply(f, x) { return f(x); }
+    let product = factorial;
+    borrow product, alias;
+    print apply(alias, 5);
+    print &quot;\n&quot;;
+}</code></pre>
+<p>This prints <code>120</code>. <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/07_functions.obl">07</a> also shows nested calls, a grouped target <code>(add)(a, b)</code>, a single-statement body <code>ifn identity(value) return value;</code>, a returned reference and an early return from inside a loop.</p>
+<ul>
+<li>Each call creates a fresh scope. Argument count must match. Ordinary arguments are copied. References keep their targets. A function can be passed as an argument, copied with <code>let product = factorial;</code> or borrowed.</li>
+<li>Name lookup uses <strong>dynamic scope</strong>. The function checks its locals and parameters, then the active caller scopes. A function does not capture the environment where it was declared.</li>
+<li><code>return expression;</code> immediately exits the function. <code>return;</code> and reaching the end both yield numeric <code>0</code>. Use <code>return null;</code> for an explicit missing result. A return outside a function is invalid.</li>
+<li>A reference to a surviving caller location may be returned. A reference to a local that is about to die is rejected, including inside a returned array or object.</li>
+<li>A function binding can be overwritten with an ordinary value. Plain assignment cannot install a function value. Returning a function value directly is also disallowed.</li>
+<li>Internal functions compare by body tokens, ignoring whitespace, comments, declaration names and parameter lists. Identifiers in the body still count. External functions compare by program and startup argument tokens. An internal and an external function always differ.</li>
+</ul>
+</section>
+<section class="main">
+<h3 id="call-order">Call order</h3>
+<p><a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/08_call_order.obl">08</a> illustrates the effect of calls on ordinary operands.</p>
+<pre class="code"><code>{
+    let x = 1;
+    ifn step() { x += 1; return x; }
+    print x + step();
+    print &quot;\n&quot;;
+    print 0 &amp;&amp; step();
+    print &quot;\n&quot;;
+    print x;
+    print &quot;\n&quot;;
+}</code></pre>
+<p>This prints <code>4</code>, <code>0</code> and <code>3</code>. Calls are evaluated before ordinary operators read their operands. The first <code>step()</code> changes <code>x</code> to <code>2</code> before addition. The second runs even though the left side of <code>&amp;&amp;</code> is zero.</p>
+<p>Sibling calls in <code>f() + g()</code> run left to right. For <code>add(f(), g())</code> the argument evaluation order is unspecified. Each argument is evaluated once in the caller and keeps its position. The call target is selected before its arguments. A loop condition evaluates its calls on every check.</p>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="external-functions">External functions</h2>
+<section class="main">
+<p><code>ofn name "program" "argument" ...;</code> binds a program with zero or more fixed startup arguments. Each call starts a fresh process and waits for it to finish. The interpreter passes arguments directly without a shell. There is no timeout.</p>
+<p>Run <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/11_external.obl">11</a> from the repository root with Python 3 available as <code>python3</code>. Its <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/support/receipt.py">helper</a> always prints at least one line on success.</p>
+<pre class="code"><code>{
+    ofn receipt &quot;python3&quot; &quot;examples/support/receipt.py&quot; &quot;Tea shop&quot; &quot;&quot;;
+    let lines = receipt(6, &quot;4&quot;);
+    if lines[0] == null: print lines[1];
+    else print lines[0] + &quot;: &quot; + lines[1] + &quot;\n&quot;;
+}</code></pre>
+<p>This prints <code>Tea shop: 10</code>. The distinction between the two argument lists matters.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Example</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Startup arguments</td>
+<td><code>"Tea shop" ""</code></td>
+<td>Two distinct arguments, including an empty one</td>
+</tr>
+<tr>
+<td>Standard input</td>
+<td><code>receipt(6, "4")</code></td>
+<td>Writes <code>6\n4\n</code> and closes stdin</td>
+</tr>
+<tr>
+<td>Successful stdout</td>
+<td><code>Tea shop\n10\n\n</code></td>
+<td>Returns three strings, <code>"Tea shop"</code>, <code>"10"</code> and <code>""</code></td>
+</tr>
+<tr>
+<td>Failed process</td>
+<td>Nonzero exit or startup failure</td>
+<td>Returns two elements, <code>null</code> and a nonempty diagnostic string</td>
+</tr>
+</tbody>
+</table>
+<p>Use UTF-8 text. Numbers use their printed form. References are followed. Strings containing CR or LF, arrays, objects, functions and <code>null</code> are rejected before launch. Zero arguments write no bytes. One empty string writes one newline.</p>
+<p>Output accepts LF and CRLF. A final unterminated line is kept. A trailing line ending creates no extra element. <strong>Empty stdout returns an empty array.</strong> Index <code>0</code> is invalid in that case. If you need to inspect the first element, choose a helper that always emits a status line on success.</p>
+<p>Successful stderr is forwarded. On failure the interpreter discards partial stdout and uses stderr when available, otherwise a system or exit diagnostic. Argument evaluation errors remain interpreter errors.</p>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="include-and-execute">Include and execute</h2>
+<section class="main">
+<p><a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/10_include_execute.obl">10</a> uses both forms.</p>
+<pre class="code"><code>{
+    include &quot;examples/support/prices.inc&quot;;
+    let amount = subtotal(3);
+    execute &quot;amount -= 2;&quot;;
+    print amount;
+    print &quot;\n&quot;;
+}</code></pre>
+<p>This prints <code>10</code>. <code>include expression;</code> reads a string path relative to the process working directory. An included file can contain several statements without outer braces. Its top-level declarations enter the including scope.</p>
+<p><code>execute expression;</code> runs a string containing one complete Oblivia statement in a nested scope. Use a block for several statements. It can update existing outer bindings. Declarations local to that execution disappear on exit.</p>
+<p>Only run trusted code. Included files and executed strings can start external programs with the interpreter's permissions.</p>
+</section>
+<div class="line"></div>
+<h2 class="subtitle" id="diagnosing-errors">Diagnosing errors</h2>
+<section class="main">
+<p>Try each line separately in the REPL. A failed statement ends the current block. The REPL accepts another statement afterward.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Diagnostic</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>print missing;</code></td>
+<td><code>VariableNotFound</code></td>
+<td>No visible binding</td>
+</tr>
+<tr>
+<td><code>print null + 1;</code></td>
+<td><code>NotCalcutalable</code></td>
+<td>Null cannot participate in arithmetic</td>
+</tr>
+<tr>
+<td><code>if null: print 1;</code></td>
+<td><code>NotBoolean</code></td>
+<td>Conditions require numbers</td>
+</tr>
+<tr>
+<td><code>1 = 1;</code></td>
+<td><code>NotAssignable</code></td>
+<td>The left side has no writable location</td>
+</tr>
+<tr>
+<td><code>ifn bad(a, a) {}</code></td>
+<td><code>Ilegal Statement</code></td>
+<td>Duplicate parameter</td>
+</tr>
+<tr>
+<td><code>null();</code></td>
+<td><code>BadFunctionCall</code></td>
+<td>The target is not callable</td>
+</tr>
+</tbody>
+</table>
+<p>Diagnostic names above follow the interpreter's current spelling.</p>
+</section>
         </div>
     </div>
 </body>

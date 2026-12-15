@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Oblivia Official Website</title>
@@ -9,7 +9,7 @@
 </head>
 <body>
     <nav>
-        <img src="LOGO/LOGO3.png" id="logo">
+        <img src="LOGO/LOGO3.png" id="logo" alt="">
         <div id="title">Oblivia Programming Language</div>
         <ul id="nav">
             <li class="nav_li"><a href="index.html">Home</a></li>
@@ -21,51 +21,42 @@
     <div id="bk"></div>
     <div id="navbk"></div>
     <div id="cont">
-        <div id="maintitle"><img src="LOGO/LOGO2.png" id="mainlogo"><h1>OBLIVIA</h1></div>
-        <div class="subtitle">a lightweight script language for calling other executable files</div>
+        <div id="maintitle"><img src="LOGO/LOGO2.png" id="mainlogo" alt=""><h1>OBLIVIA</h1></div>
+        <div class="subtitle">A lightweight scripting language that lets you call programs like functions.</div>
         <div class="line"></div>
         <div class="ct">
-            <pre class="code"><code>
-{
-    let a=100;
-    while a>0:{
-        print a;
-        print "\n";
-        if a%2==0:{
-            print "AAAAA\n";
-        }
-        else{
-            print "BBBBB\n";
-        }
-        if a==50:{
-            break;
-        }
-        a=a-1;
-    }
-}
-            </code></pre>
-            <div class="code_exp" class="txt">
-                <h2>Simple grammar</h2><br>
-                A statement based grammar similar to c programming language, but also grabbed idea from other languages like python
+            <pre class="code"><code>{
+    ofn python "python3" "--version";
+    let lines = python();
+    if lines[0] == null: print lines[1];
+    else print lines[0];
+}</code></pre>
+            <div class="code_exp">
+                <h2>Call a program</h2>
+                <p>Save this as version.obl and run <code>oblivia version.obl</code>. If Python 3 is available as <code>python3</code>, you’ll see its version. Otherwise, you’ll see the error message.</p>
+                <a href="documentation.html#external-functions">How external functions work</a>
             </div>
-            <div class="code_exp" class="txt">
-                <h2>Fully open source</h2><br>
-                All the source code are available on github(including the bugs) under MIT license
+            <div class="project-row">
+                <div class="code_exp">
+                    <h2>Fully open source</h2>
+                    <p>The interpreter is available under the MIT license. Explore the source, try the 11 examples, or tell us about a bug.</p>
+                    <a href="https://github.com/nuistMrChest/Oblivia_release">Oblivia on GitHub</a>
+                </div>
+                <img src="image/github.png" class="showing" alt="GitHub">
             </div>
-            <pre>
-                <img src="image/github.png" class="showing">
-            </pre>
-            <pre>
-                <img src="image/Cmake.png" class="showing">
-            </pre>
-            <div class="code_exp" class="txt">
-                <h2>Easy to build</h2><br>
-                If the binary of your platform is not available now, don't worry. The source code uses nothing else but libc and stl, and we've provided CmakeLists.txt, so feel free to build it.
+            <div class="project-row">
+                <img src="image/Cmake.png" class="showing" alt="CMake">
+                <div class="code_exp">
+                    <h2>Easy to build</h2>
+                    <p>Download a binary for Linux or Windows, or build the interpreter with CMake 3.24.4 or newer and a C++23 compiler.</p>
+                    <a href="https://github.com/nuistMrChest/Oblivia_release#quick-start">Build from source</a>
+                </div>
             </div>
             <div class="line"></div>
-            <div class="main" class="txt">
-                <h2>Future</h2>
-                This project is still in early stages. It's already functioning as a programming language, but the core feature, which is to call other executables just like calling functions, is still not implemented yet. You are welcome to leave your ideas or bug report to zookeeper.uob@outlook.com.
+            <div class="main">
+                <h2>Oblivia v0.6.0</h2>
+                <p>Define functions with <code>ifn</code>, call external programs with <code>ofn</code> and pass either kind of function to another function.</p>
+                <p><a href="https://github.com/nuistMrChest/Oblivia_release/releases/tag/v0.6.0">Download v0.6.0</a> · <a href="updates.html">What’s new</a> · <a href="https://github.com/nuistMrChest/Oblivia_release/issues">Send feedback</a></p>
             </div>
         </div>
     </div>
