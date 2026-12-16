@@ -13,7 +13,7 @@
         <div id="title">Oblivia Programming Language</div>
         <ul id="nav">
             <li class="nav_li"><a href="index.html">Home</a></li>
-            <li class="nav_li"><a href="https://github.com/nuistMrChest/Oblivia_release/releases/">Download</a></li>
+            <li class="nav_li"><a href="https://github.com/nuistMrChest/Oblivia/releases/">Download</a></li>
             <li class="nav_li"><a href="documentation.html">Documentation</a></li>
             <li class="nav_li"><a href="updates.html">Updates</a></li>
         </ul>
@@ -25,7 +25,15 @@
         <div class="line"></div>
         <div class="ct">
             <div class="main">
-                <h2><a href="https://github.com/nuistMrChest/Oblivia_release/releases/tag/v0.6.0">v0.6.0</a></h2>
+                <h2><a href="https://github.com/nuistMrChest/Oblivia/releases/tag/v0.7.0">v0.7.0</a></h2>
+                <p>Oblivia now stores integers exactly from −18446744073709551615 to 18446744073709551615. Existing scripts use the same number syntax.</p>
+                <p>Integer overflow promotes the result to <code>long double</code>. Whole results within range return to integer storage. Numbers also support positive and negative infinity and NaN.</p>
+                <p>This fixes precision loss when reading and calculating with large integers, improves comparisons and corrects array size and index checks.</p>
+                <p><a href="documentation.html#numbers-and-conditions">Number rules</a> · <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/12_numbers.obl">Run the numbers example</a></p>
+                2026.12.16
+            </div>
+            <div class="main">
+                <h2><a href="https://github.com/nuistMrChest/Oblivia/releases/tag/v0.6.0">v0.6.0</a></h2>
                 Added ifn, ofn and return, along with the function and null types. <br>
                 Functions support recursion and higher-order calls. You can copy them, compare them and call them through references. <br>
                 External functions can exchange text with programs on Linux and Windows. <br>

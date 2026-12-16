@@ -13,7 +13,7 @@
         <div id="title">Oblivia Programming Language</div>
         <ul id="nav">
             <li class="nav_li"><a href="index.html">Home</a></li>
-            <li class="nav_li"><a href="https://github.com/nuistMrChest/Oblivia_release/releases/">Download</a></li>
+            <li class="nav_li"><a href="https://github.com/nuistMrChest/Oblivia/releases/">Download</a></li>
             <li class="nav_li"><a href="documentation.html">Documentation</a></li>
             <li class="nav_li"><a href="updates.html">Updates</a></li>
         </ul>
@@ -25,13 +25,13 @@
         <div class="ct guide">
 <div class="line"></div>
 <section class="main">
-<h2>Oblivia v0.6.0</h2>
-<p>Oblivia executes statements. Start with <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/README.md">the runnable examples</a> for a tour, or jump to <a href="#operators">operators</a>, <a href="#references-and-move">references</a>, <a href="#internal-functions">functions</a>, or <a href="#external-functions">external programs</a>.</p>
+<h2>Oblivia v0.7.0</h2>
+<p>Oblivia executes statements. Start with <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/README.md">the runnable examples</a> for a tour, or jump to <a href="#numbers-and-conditions">numbers</a>, <a href="#operators">operators</a>, <a href="#references-and-move">references</a>, <a href="#internal-functions">functions</a>, or <a href="#external-functions">external programs</a>.</p>
 </section>
 <div class="line"></div>
 <h2 class="subtitle" id="running-a-program">Running a program</h2>
 <section class="main">
-<p>Run <code>oblivia file.obl</code> to execute a file. A main file contains <strong>one statement</strong>. That statement can be a single <code>print</code>, as in <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/01_hello.obl">01</a>, or a block containing a sequence of statements.</p>
+<p>Run <code>oblivia file.obl</code> to execute a file. A main file contains <strong>one statement</strong>. That statement can be a single <code>print</code>, as in <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/01_hello.obl">01</a>, or a block containing a sequence of statements.</p>
 <pre class="code"><code>{
     let name = &quot;Ada&quot;;
     print &quot;Hello, &quot; + name + &quot;!\n&quot;;
@@ -87,7 +87,7 @@ print add(5);</code></pre>
 <p>Identifiers are case-sensitive and consist of ASCII letters and underscores. Digits are invalid even after the first letter. Use <code>unit_price</code> instead of <code>price2</code>. Avoid using language keywords as names.</p>
 <pre class="code"><code>let print scan if else while break continue
 borrow move include execute ifn ofn return null</code></pre>
-<p>Use <code>//</code> for a line comment and <code>/* ... */</code> for a block comment. A <code>#</code> at the beginning of a line also starts a comment. Inside an expression <code>#</code> selects an element. See <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/02_values.obl">02</a>.</p>
+<p>Use <code>//</code> for a line comment and <code>/* ... */</code> for a block comment. A <code>#</code> at the beginning of a line also starts a comment. Inside an expression <code>#</code> selects an element. See <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/02_values.obl">02</a>.</p>
 <table>
 <thead>
 <tr>
@@ -100,7 +100,7 @@ borrow move include execute ifn ofn return null</code></pre>
 <tr>
 <td>Number</td>
 <td><code>let n = 2.5;</code></td>
-<td>Single-precision floating point</td>
+<td>Exact integers, floating-point values, infinity and NaN</td>
 </tr>
 <tr>
 <td>String</td>
@@ -153,8 +153,11 @@ borrow move include execute ifn ofn return null</code></pre>
 </section>
 <section class="main">
 <h3 id="numbers-and-conditions">Numbers and conditions</h3>
-<p>Use decimal numbers such as <code>0</code>, <code>12</code> and <code>3.5</code>. For negative values write <code>0 - 3</code>. Unary minus is unsupported. Division uses floating point, so <code>3 / 2</code> is <code>1.5</code>. Remainder follows <code>fmod</code>, so <code>(0 - 7) % 3</code> is <code>-1</code>.</p>
-<p>Conditions require a number, possibly through a reference. Zero is false. Every other number is true. Comparisons and logical operators produce <code>1</code> or <code>0</code>. There are no separate boolean literals.</p>
+<p>Use decimal numbers such as <code>0</code>, <code>12</code> and <code>3.5</code>. For negative values write <code>0 - 3</code>. Unary minus is unsupported. All numeric values share one type.</p>
+<p>Integers from <code>-18446744073709551615</code> through <code>18446744073709551615</code> are stored exactly. Adding one to the upper bound promotes the result to <code>long double</code> instead of wrapping to zero. Floating-point precision varies by platform, so large values can lose precision after promotion.</p>
+<p>Division keeps an exact integer quotient when possible. For example, <code>6 / 3</code> gives <code>2</code> and <code>5 / 2</code> gives <code>2.5</code>. A floating-point result that is integral and in range returns to integer storage. Remainder takes the sign of the dividend, so <code>(0 - 7) % 3</code> gives <code>-1</code>.</p>
+<p>The largest <code>long double</code> magnitude is reserved for infinity. Reaching or exceeding it produces positive or negative infinity according to the sign. Dividing a positive or negative number by zero also yields the corresponding infinity. Expressions such as <code>0 / 0</code>, <code>5 % 0</code> and <code>inf - inf</code> (where <code>let inf = 1 / 0;</code>) produce NaN. NaN compares unequal to itself and all ordered comparisons with it are false.</p>
+<p>Conditions require a number, possibly through a reference. Zero and NaN are false. All other numbers, including both infinities, are true. Comparisons and logical operators produce <code>1</code> or <code>0</code>. There are no separate boolean literals. Try <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/12_numbers.obl">12 Numbers</a>.</p>
 </section>
 <section class="main">
 <h3 id="strings-and-input">Strings and input</h3>
@@ -201,7 +204,7 @@ borrow move include execute ifn ofn return null</code></pre>
 </tr>
 </tbody>
 </table>
-<p><code>\'</code> is invalid. <code>print expression;</code> writes the value without adding a newline. <code>scan destination;</code> reads a whole line into a writable location as a string, excluding the line ending. Spaces and leading zeros survive. Try <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/09_scan.obl">09</a> with the lines <code>Ada Lovelace</code> and <code>007</code>.</p>
+<p><code>\'</code> is invalid. <code>print expression;</code> writes the value without adding a newline. <code>scan destination;</code> reads a whole line into a writable location as a string, excluding the line ending. Spaces and leading zeros survive. Try <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/09_scan.obl">09</a> with the lines <code>Ada Lovelace</code> and <code>007</code>.</p>
 <pre class="code"><code>{
     let name;
     scan name;
@@ -222,7 +225,7 @@ borrow move include execute ifn ofn return null</code></pre>
 <div class="line"></div>
 <h2 class="subtitle" id="operators">Operators</h2>
 <section class="main">
-<p>Higher precedence binds more tightly. Parentheses group expressions. <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/03_operators.obl">03</a> exercises all arithmetic, comparison, logical and assignment operators.</p>
+<p>Higher precedence binds more tightly. Parentheses group expressions. <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/03_operators.obl">03</a> exercises all arithmetic, comparison, logical and assignment operators.</p>
 <table>
 <thead>
 <tr>
@@ -294,7 +297,7 @@ borrow move include execute ifn ofn return null</code></pre>
 <div class="line"></div>
 <h2 class="subtitle" id="arrays-and-objects">Arrays and objects</h2>
 <section class="main">
-<p>See <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/05_containers.obl">05</a> for a complete order and receipt.</p>
+<p>See <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/05_containers.obl">05</a> for a complete order and receipt.</p>
 <pre class="code"><code>{
     let row[3];
     row[0] = &quot;tea&quot;;
@@ -318,7 +321,7 @@ borrow move include execute ifn ofn return null</code></pre>
 <div class="line"></div>
 <h2 class="subtitle" id="references-and-move">References and move</h2>
 <section class="main">
-<p><a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/06_references.obl">06</a> follows a reference through a move, rebinding and scope exit.</p>
+<p><a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/06_references.obl">06</a> follows a reference through a move, rebinding and scope exit.</p>
 <pre class="code"><code>{
     let stock = 8;
     borrow stock, count;
@@ -344,7 +347,7 @@ borrow move include execute ifn ofn return null</code></pre>
 <div class="line"></div>
 <h2 class="subtitle" id="control-flow">Control flow</h2>
 <section class="main">
-<p><a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/04_control_flow.obl">04</a> sums the odd numbers from 1 through 6.</p>
+<p><a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/04_control_flow.obl">04</a> sums the odd numbers from 1 through 6.</p>
 <pre class="code"><code>{
     let n = 0;
     while n &lt; 10: {
@@ -372,7 +375,7 @@ borrow move include execute ifn ofn return null</code></pre>
     print apply(alias, 5);
     print &quot;\n&quot;;
 }</code></pre>
-<p>This prints <code>120</code>. <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/07_functions.obl">07</a> also shows nested calls, a grouped target <code>(add)(a, b)</code>, a single-statement body <code>ifn identity(value) return value;</code>, a returned reference and an early return from inside a loop.</p>
+<p>This prints <code>120</code>. <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/07_functions.obl">07</a> also shows nested calls, a grouped target <code>(add)(a, b)</code>, a single-statement body <code>ifn identity(value) return value;</code>, a returned reference and an early return from inside a loop.</p>
 <ul>
 <li>Each call creates a fresh scope. Argument count must match. Ordinary arguments are copied. References keep their targets. A function can be passed as an argument, copied with <code>let product = factorial;</code> or borrowed.</li>
 <li>Name lookup uses <strong>dynamic scope</strong>. The function checks its locals and parameters, then the active caller scopes. A function does not capture the environment where it was declared.</li>
@@ -384,7 +387,7 @@ borrow move include execute ifn ofn return null</code></pre>
 </section>
 <section class="main">
 <h3 id="call-order">Call order</h3>
-<p><a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/08_call_order.obl">08</a> illustrates the effect of calls on ordinary operands.</p>
+<p><a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/08_call_order.obl">08</a> illustrates the effect of calls on ordinary operands.</p>
 <pre class="code"><code>{
     let x = 1;
     ifn step() { x += 1; return x; }
@@ -402,9 +405,9 @@ borrow move include execute ifn ofn return null</code></pre>
 <h2 class="subtitle" id="external-functions">External functions</h2>
 <section class="main">
 <p><code>ofn name "program" "argument" ...;</code> binds a program with zero or more fixed startup arguments. Each call starts a fresh process and waits for it to finish. The interpreter passes arguments directly without a shell. There is no timeout.</p>
-<p>Run <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/11_external.obl">11</a> from the repository root with Python 3 available as <code>python3</code>. Its <a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/support/receipt.py">helper</a> always prints at least one line on success.</p>
+<p>Run <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/11_external.obl">11</a> from the repository root with a POSIX shell available as <code>sh</code>. Its <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/support/receipt.sh">helper</a> always prints at least one line on success. On Windows, run <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/11_external_windows.obl">the Windows example</a> from the repository root.</p>
 <pre class="code"><code>{
-    ofn receipt &quot;python3&quot; &quot;examples/support/receipt.py&quot; &quot;Tea shop&quot; &quot;&quot;;
+    ofn receipt &quot;sh&quot; &quot;examples/support/receipt.sh&quot; &quot;Tea shop&quot; &quot;&quot;;
     let lines = receipt(6, &quot;4&quot;);
     if lines[0] == null: print lines[1];
     else print lines[0] + &quot;: &quot; + lines[1] + &quot;\n&quot;;
@@ -448,7 +451,7 @@ borrow move include execute ifn ofn return null</code></pre>
 <div class="line"></div>
 <h2 class="subtitle" id="include-and-execute">Include and execute</h2>
 <section class="main">
-<p><a href="https://github.com/nuistMrChest/Oblivia_release/blob/v0.6.0/examples/10_include_execute.obl">10</a> uses both forms.</p>
+<p><a href="https://github.com/nuistMrChest/Oblivia/blob/v0.7.0/examples/10_include_execute.obl">10</a> uses both forms.</p>
 <pre class="code"><code>{
     include &quot;examples/support/prices.inc&quot;;
     let amount = subtotal(3);
