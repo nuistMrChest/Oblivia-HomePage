@@ -14,14 +14,17 @@
         <ul id="nav">
             <li class="nav_li"><a href="index.html">Home</a></li>
             <li class="nav_li"><a href="https://github.com/nuistMrChest/Oblivia/releases/">Download</a></li>
-            <li class="nav_li"><a href="documentation.html">Documentation</a></li>
+            <li class="nav_li"><a aria-current="page" href="documentation.html">Doc<span class="wide">umentation</span><span class="compact">s</span></a></li>
             <li class="nav_li"><a href="updates.html">Updates</a></li>
         </ul>
     </nav>
-    <div id="bk"></div>
-    <div id="navbk"></div>
     <div id="cont">
-        <div id="maintitle">Documentation</div>
+        <h1 id="maintitle">Documentation</h1>
+        <div class="chapters" hidden>
+            <select aria-label="Jump to a section">
+                <option value="">Jump to a section</option>
+            </select>
+        </div>
         <div class="ct guide">
 <div class="line"></div>
 <section class="main">
@@ -530,5 +533,17 @@ borrow move include execute ifn ofn return null</code></pre>
 </section>
         </div>
     </div>
+    <script>
+        const chapters = document.querySelector('.chapters');
+        const menu = chapters.querySelector('select');
+        for (const heading of document.querySelectorAll('.guide :is(h2, h3)[id]')) {
+            menu.add(new Option(heading.textContent, heading.id));
+        }
+        menu.addEventListener('change', () => {
+            if (menu.value) location.hash = menu.value;
+            menu.selectedIndex = 0;
+        });
+        chapters.hidden = false;
+    </script>
 </body>
 </html>
