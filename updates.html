@@ -14,14 +14,12 @@
         <ul id="nav">
             <li class="nav_li"><a href="index.html">Home</a></li>
             <li class="nav_li"><a href="https://github.com/nuistMrChest/Oblivia/releases/">Download</a></li>
-            <li class="nav_li"><a href="documentation.html">Documentation</a></li>
-            <li class="nav_li"><a href="updates.html">Updates</a></li>
+            <li class="nav_li"><a href="documentation.html">Doc<span class="wide">umentation</span><span class="compact">s</span></a></li>
+            <li class="nav_li"><a aria-current="page" href="updates.html">Updates</a></li>
         </ul>
     </nav>
-    <div id="bk"></div>
-    <div id="navbk"></div>
     <div id="cont">
-        <div id="maintitle">Update logs</div>
+        <h1 id="maintitle">Update logs</h1>
         <div class="line"></div>
         <div class="ct">
             <div class="main">
@@ -33,9 +31,10 @@
             </div>
             <div class="main">
                 <h2><a href="https://github.com/nuistMrChest/Oblivia/releases/tag/v0.8.0">v0.8.0</a></h2>
-                <p>Use <code>print value to path;</code> to replace a file’s contents or <code>print value to path append;</code> to add to the end. Read the entire file into a string with <code>scan text from path;</code>.</p>
-                <p>The words <code>to</code>, <code>from</code> and <code>append</code> are now reserved. Rename any variables or functions that use them.</p>
-                <p><a href="documentation.html#file-input-and-output">File input and output</a> · <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.8.0/examples/13_files.obl">File example</a></p>
+                <p>Use <code>print value to path;</code> to create or overwrite a file. Use <code>print value to path append;</code> to add to it.</p>
+                <p><code>scan target from path;</code> reads the whole file into a string, including line breaks. Paths can be any string expression.</p>
+                <p>When upgrading, rename variables or functions called <code>to</code>, <code>from</code> or <code>append</code>. These words are now reserved.</p>
+                <p><a href="documentation.html#file-input-and-output">File I/O guide</a> · <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.8.0/examples/13_files.obl">Shopping list example</a></p>
                 2026.12.17
             </div>
             <div class="main">

@@ -14,14 +14,17 @@
         <ul id="nav">
             <li class="nav_li"><a href="index.html">Home</a></li>
             <li class="nav_li"><a href="https://github.com/nuistMrChest/Oblivia/releases/">Download</a></li>
-            <li class="nav_li"><a href="documentation.html">Documentation</a></li>
+            <li class="nav_li"><a aria-current="page" href="documentation.html">Doc<span class="wide">umentation</span><span class="compact">s</span></a></li>
             <li class="nav_li"><a href="updates.html">Updates</a></li>
         </ul>
     </nav>
-    <div id="bk"></div>
-    <div id="navbk"></div>
     <div id="cont">
-        <div id="maintitle">Documentation</div>
+        <h1 id="maintitle">Documentation</h1>
+        <div class="chapters" hidden>
+            <select aria-label="Jump to a section">
+                <option value="">Jump to a section</option>
+            </select>
+        </div>
         <div class="ct guide">
 <div class="line"></div>
 <section class="main">
@@ -213,20 +216,21 @@ borrow move include execute ifn ofn return null</code></pre>
 </section>
 <section class="main">
 <h3 id="file-input-and-output">File input and output</h3>
-<p>Since v0.8.0, <code>to</code>, <code>from</code> and <code>append</code> are reserved words. Rename any variables or functions that used these names. Quoted strings are unaffected.</p>
+<p>Run this example in a directory where you can safely replace <code>notes.txt</code>. It writes two lines and prints them back.</p>
 <pre class="code"><code>{
-    let path = &quot;notes.txt&quot;;
-    print &quot;First line\n&quot; to path;
-    print &quot;Second line\n&quot; to path append;
+    let path = "notes.txt";
+    print "First line\n" to path;
+    print "Second line\n" to path append;
     let text;
-    scan text from &quot;notes&quot; + &quot;.txt&quot;;
+    scan text from "notes" + ".txt";
     print text;
 }</code></pre>
-<p>Both write modes create a missing file. The first write replaces any existing contents. The second adds bytes at the end. File output uses the same formatting as <code>print</code> and adds no spaces or line breaks.</p>
-<p><code>scan target from path;</code> reads the whole file into a string, including all line endings and any trailing newline. An empty file yields <code>""</code>. The destination can also be an array element or object field.</p>
-<p>A path can be any string expression, including a function call. Relative paths start in the interpreter's working directory. File output formats the value before evaluating the path. File input evaluates the path before resolving the destination. A failed open or read leaves the destination unchanged.</p>
-<p>A non-string path reports <code>NotString</code>. An invalid path or an open failure reports <code>BadPath</code>. Errors during reading or writing report <code>FileReadError</code> or <code>FileWriteError</code>. A failed write can leave a partial file.</p>
-<p>Try <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.9.0/examples/13_files.obl">13 Files</a> in a directory where it is safe to replace <code>oblivia-notes.txt</code>.</p>
+<p><code>print value to path;</code> replaces the file’s contents. Add <code>append</code> to keep existing contents and write at the end. Both forms create a missing file. As with console output, include any spaces and line breaks yourself.</p>
+<p><code>scan target from path;</code> reads the entire file into a string, preserving all line endings. An empty file yields <code>""</code>. The target can be a variable, array element or object field.</p>
+<p>Paths accept any string expression. Relative paths start in the interpreter’s working directory. Oblivia opens and closes files automatically. It formats the output value before evaluating the path. For input, it evaluates the path before resolving the target.</p>
+<p>A non-string path raises <code>NotString</code>. An invalid path or failed open raises <code>BadPath</code>. A failed read raises <code>FileReadError</code>. Open and read failures leave the target unchanged. A <code>FileWriteError</code> can leave a partially written file.</p>
+<p>Since v0.8.0, <code>to</code>, <code>from</code> and <code>append</code> are reserved. Rename variables and functions that use these names. Quoted strings are unaffected.</p>
+<p><a href="https://github.com/nuistMrChest/Oblivia/blob/v0.9.0/examples/13_files.obl">13 Files</a> builds a shopping list and replaces <code>oblivia-notes.txt</code> in the working directory.</p>
 </section>
 <section class="main">
 <h3 id="null">Null and zero</h3>
@@ -564,5 +568,17 @@ borrow move include execute ifn ofn return null</code></pre>
 </section>
         </div>
     </div>
+    <script>
+        const chapters = document.querySelector('.chapters');
+        const menu = chapters.querySelector('select');
+        for (const heading of document.querySelectorAll('.guide :is(h2, h3)[id]')) {
+            menu.add(new Option(heading.textContent, heading.id));
+        }
+        menu.addEventListener('change', () => {
+            if (menu.value) location.hash = menu.value;
+            menu.selectedIndex = 0;
+        });
+        chapters.hidden = false;
+    </script>
 </body>
 </html>

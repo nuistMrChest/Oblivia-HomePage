@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 500" fill="none" stroke="#78b9db">
+ <defs>
+  <linearGradient id="glass" x2="0" y2="1">
+   <stop stop-color="#004469"/><stop offset="1" stop-color="#001018"/>
+  </linearGradient>
+  <path id="arch" d="M18 500V199Q18 83 120 20Q222 83 222 199V500"/>
+  <g id="pane">
+   <path d="M29 500V258Q29 213 72 183Q115 213 115 258V500M34 500V258Q34 215 72 190Q110 215 110 258V500M34 333L110 424M110 333L34 424M72 500V278M34 313Q34 276 72 253Q110 276 110 313"/>
+   <circle cx="72" cy="228" r="19"/><path d="M72 209L83 228L72 247L61 228Z"/>
+  </g>
+  <path id="petal" d="M120 136Q94 111 120 91Q146 111 120 136Z"/>
+  <g id="pair"><use href="#petal"/><use href="#petal" transform="rotate(45 120 136)"/></g>
+ </defs>
+ <use href="#arch" fill="url(#glass)" stroke-width="3"/>
+ <use href="#arch" transform="translate(-10 -12) scale(1.083 1.05)"/>
+ <use href="#arch" transform="translate(9 11) scale(.925 1)"/>
+ <use href="#pane"/><use href="#pane" transform="translate(96)"/>
+ <circle cx="120" cy="136" r="51" stroke-width="2"/><circle cx="120" cy="136" r="46"/>
+ <use href="#pair"/><use href="#pair" transform="rotate(90 120 136)"/>
+ <use href="#pair" transform="rotate(180 120 136)"/><use href="#pair" transform="rotate(270 120 136)"/>
+ <path d="M120 32L132 58L120 84L108 58Z M120 188V500M0 202H29M211 202H240M0 208H29M211 208H240"/>
+</svg>
