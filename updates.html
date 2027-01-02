@@ -25,6 +25,20 @@
         <div class="line"></div>
         <div class="ct">
             <div class="main">
+                <h2><a href="https://github.com/nuistMrChest/Oblivia/releases/tag/v0.9.0">v0.9.0</a></h2>
+                <p><strong>Breaking change.</strong> Variables without initializers, new array elements and new object fields now start as <code>null</code>. Initialize numeric totals explicitly with <code>let total = 0;</code>.</p>
+                <p>Moving a value to another location leaves <code>null</code> in the source. Internal functions also return <code>null</code> when they reach the end or execute an empty <code>return;</code>.</p>
+                <p><a href="documentation.html#null">Migration guide</a> · <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.9.0/examples/14_null_and_zero.obl">Null and zero example</a></p>
+                2027.01.01
+            </div>
+            <div class="main">
+                <h2><a href="https://github.com/nuistMrChest/Oblivia/releases/tag/v0.8.0">v0.8.0</a></h2>
+                <p>Use <code>print value to path;</code> to replace a file’s contents or <code>print value to path append;</code> to add to the end. Read the entire file into a string with <code>scan text from path;</code>.</p>
+                <p>The words <code>to</code>, <code>from</code> and <code>append</code> are now reserved. Rename any variables or functions that use them.</p>
+                <p><a href="documentation.html#file-input-and-output">File input and output</a> · <a href="https://github.com/nuistMrChest/Oblivia/blob/v0.8.0/examples/13_files.obl">File example</a></p>
+                2026.12.17
+            </div>
+            <div class="main">
                 <h2><a href="https://github.com/nuistMrChest/Oblivia/releases/tag/v0.7.0">v0.7.0</a></h2>
                 <p>Oblivia now stores integers exactly from −18446744073709551615 to 18446744073709551615. Existing scripts use the same number syntax.</p>
                 <p>Integer overflow promotes the result to <code>long double</code>. Whole results within range return to integer storage. Numbers also support positive and negative infinity and NaN.</p>
